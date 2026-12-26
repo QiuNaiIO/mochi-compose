@@ -2,9 +2,11 @@
   <img src="docs/assets/mochi-cover.svg" width="100%" alt="Mochi Compose">
 </p>
 
-<p align="center">Compose UI components for Android, iOS, desktop and the web</p>
+<p align="center"><strong>Mochi Compose · Six-platform Edition</strong> · a community fork of <a href="https://github.com/feice11/mochi-compose">feice11/mochi-compose</a></p>
 
 <p align="center">
+  <a href="https://github.com/feice11/mochi-compose"><img src="https://img.shields.io/badge/upstream-feice11%2Fmochi--compose-181717" alt="Upstream repository"></a>
+  <img src="https://img.shields.io/badge/edition-six--platform-2ea44f" alt="Six-platform edition">
   <a href="README.zh-CN.md">简体中文</a> &nbsp; <a href="https://feice11.github.io/mochi-compose/?lang=en">Live demo (Alpha)</a> &nbsp; <a href="https://mosky.cc/en/mochi/">Docs</a> &nbsp; <a href="#installation">Installation</a> &nbsp; <a href="#components">Components</a> &nbsp; <a href="#guides">Guides</a> &nbsp; <a href="https://github.com/feice11/mochi-compose/releases/latest">Demo APK</a> &nbsp; <a href="https://t.me/mochicompose">Telegram</a>
 </p>
 
@@ -40,6 +42,17 @@ Mochi targets Jetpack Compose (AndroidX) first and also ships Compose Multiplatf
 | Look up a component | [Component list](#components) |
 | Move a Material 3 app over screen by screen | [Material 3](docs/guide/material3.md) |
 | Check what an upgrade affects | [API stability](docs/guide/api-stability.md) and the [changelog](CHANGELOG.md) |
+
+## What this fork changes
+
+This repository is a community six-platform fork of [feice11/mochi-compose](https://github.com/feice11/mochi-compose), not an official release from the original author. The upstream Mochi UI, iOS UI, components, examples and public APIs stay intact; the additions focus on platform integration:
+
+- Integrates the upstream `ios` branch's Kotlin/Native implementation, including `native-apple/mochi-compose`, `example-ios` and the iOS build workflow, and keeps syncing new components and example pages from upstream.
+- Keeps the Android Jetpack Compose (AndroidX) host while Compose Multiplatform uses the same `commonMain` components on desktop, iOS and Kotlin/Wasm web.
+- Selects Direct3D, Metal or OpenGL per desktop OS and produces MSI, DMG, AppImage or DEB installers.
+- Adds JDK 21 and Kotlin/Native host guards, plus the [six-platform guide](docs/guide/platforms.md), build notes and verification records.
+
+The upstream live demo, docs site, releases and sponsorship pages still belong to the original author. New fork-specific changes are tracked in this repository and its [changelog](CHANGELOG.md).
 
 ## Installation
 

@@ -2,9 +2,11 @@
   <img src="docs/assets/mochi-cover.svg" width="100%" alt="Mochi Compose">
 </p>
 
-<p align="center">面向 Android、iOS、桌面与网页的 Compose 组件库</p>
+<p align="center"><strong>Mochi Compose 六平台整合版</strong> · 基于 <a href="https://github.com/feice11/mochi-compose">feice11/mochi-compose</a> 的社区修改版</p>
 
 <p align="center">
+  <a href="https://github.com/feice11/mochi-compose"><img src="https://img.shields.io/badge/upstream-feice11%2Fmochi--compose-181717" alt="上游仓库"></a>
+  <img src="https://img.shields.io/badge/edition-six--platform-2ea44f" alt="六平台整合版">
   <a href="README.md">English</a> &nbsp; <a href="https://feice11.github.io/mochi-compose/">在线试用（Alpha）</a> &nbsp; <a href="https://mosky.cc/mochi/">文档站</a> &nbsp; <a href="#安装">安装</a> &nbsp; <a href="#组件">组件</a> &nbsp; <a href="#指南">指南</a> &nbsp; <a href="https://github.com/feice11/mochi-compose/releases/latest">示例 APK</a> &nbsp; <a href="https://t.me/mochicompose">Telegram</a>
 </p>
 
@@ -40,6 +42,17 @@ Mochi 以 Jetpack Compose（AndroidX）为主要目标，并提供 Compose Multi
 | 找某个组件怎么用 | [组件目录](#组件) |
 | 在 Material 3 项目里逐页替换 | [Material 3 接入](docs/zh_CN/guide/material3.md) |
 | 升级前确认影响 | [API 稳定性](docs/zh_CN/guide/api-stability.md)与[更新日志](CHANGELOG.md) |
+
+## 这个修改版与上游的差别
+
+本仓库是上游 [feice11/mochi-compose](https://github.com/feice11/mochi-compose) 的社区跨平台整合版，不是原作者仓库的官方发布。上游的 Mochi UI、iOS UI、组件、示例和公开 API 保持原样，新增工作集中在平台整合：
+
+- 合入上游 `ios` 分支的 Kotlin/Native 原生实现，包括 `native-apple/mochi-compose`、`example-ios` 与 iOS 构建流程，并持续同步上游新增的组件和示例页面。
+- 保留 Android 的 Jetpack Compose（AndroidX）宿主，同时用 Compose Multiplatform 把同一套 `commonMain` 组件接到桌面、iOS 与 Kotlin/Wasm 网页。
+- 桌面端按 Windows / macOS / Linux 分别选择 Direct3D / Metal / OpenGL，并生成 MSI / DMG / AppImage / DEB。
+- 增加 JDK 21 与 Kotlin/Native 主机守卫，补齐[六平台支持](docs/zh_CN/guide/platforms.md)文档、构建说明和验证记录。
+
+上游的在线试用、文档站、Release 与赞助页仍属于原作者。本修改版新增的内容以本仓库和[更新日志](CHANGELOG.md)为准。
 
 ## 安装
 
