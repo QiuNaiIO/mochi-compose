@@ -2,7 +2,7 @@
   <img src="docs/assets/mochi-cover.svg" width="100%" alt="Mochi Compose">
 </p>
 
-<p align="center">Android UI components for Jetpack Compose</p>
+<p align="center">Compose UI components for Android, iOS, desktop and the web</p>
 
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a> &nbsp; <a href="https://feice11.github.io/mochi-compose/?lang=en">Live demo (Alpha)</a> &nbsp; <a href="https://mosky.cc/en/mochi/">Docs</a> &nbsp; <a href="#installation">Installation</a> &nbsp; <a href="#components">Components</a> &nbsp; <a href="#guides">Guides</a> &nbsp; <a href="https://github.com/feice11/mochi-compose/releases/latest">Demo APK</a> &nbsp; <a href="https://t.me/mochicompose">Telegram</a>
@@ -29,9 +29,9 @@ private val MyLook = MochiLooks.Ios.customize {
 - **Liquid glass (optional)**: iOS 27 style. It bends what is behind it, and nearby buttons and menus melt together.
 - **No Google `material3` dependency**: Mochi draws every component itself, including the Material 3 look. [Public APIs are added, never changed](docs/guide/api-stability.md), so upgrades do not break your code.
 
-Mochi targets Jetpack Compose (AndroidX) first. The Compose Multiplatform desktop target is in Alpha. Its API and behavior may change in any release. The Maven Central artifacts include the desktop variant. The web version is also in Alpha and is only for trying components.
+Mochi targets Jetpack Compose (AndroidX) first and also ships Compose Multiplatform desktop, native iOS and Kotlin/Wasm web entries. All six platforms share the same `commonMain` components and example pages. Desktop, iOS and web entries are in Alpha, and their APIs and behavior may change in any release. Maven Central artifacts include the Android and desktop variants; the iOS and web entries build from source.
 
-**See it first.** [Try every component in your browser](https://feice11.github.io/mochi-compose/?lang=en), with nothing to install. For haptics and real device performance, install the [demo APK](https://github.com/feice11/mochi-compose/releases/latest). The Windows version is on the same page.
+**See it first.** [Try every component in your browser](https://feice11.github.io/mochi-compose/?lang=en), with nothing to install. For haptics and real device performance, install the [demo APK](https://github.com/feice11/mochi-compose/releases/latest). See [six-platform support](docs/guide/platforms.md) for desktop, iOS and web builds.
 
 | I want to… | Start here |
 |---|---|
@@ -121,13 +121,14 @@ You can also read these on the [docs site](https://mosky.cc/en/mochi/), with sea
 
 | Category | Reference |
 |---|---|
+| Platforms | [Six-platform support](docs/guide/platforms.md): source sharing, renderers and verification commands |
 | Start | [Getting started](docs/guide/getting-started.md), [Integration guide](docs/guide/application-integration.md), [Use Mochi in an existing Material 3 app](docs/guide/material3.md), [Android support](docs/guide/compatibility.md) |
 | Design | [Design philosophy](docs/guide/philosophy.md), [Design principles](docs/guide/design-principles.md), [Layout from content](docs/guide/layout-patterns.md), [Wide screens and landscape](docs/guide/wide-screens.md), [Draft mode](docs/guide/draft-mode.md) |
 | Style | [Mix and match](docs/guide/looks.md), [Theme and materials](docs/guide/theme.md), [iOS](docs/guide/ios-theme.md), [Nothing](docs/guide/nothing-theme.md) |
 | Navigation | [Transitions and predictive back](docs/guide/navigation.md), [Typed navigation](docs/guide/typed-navigation.md), [Typed pages, nested stacks and Navigation 3](docs/guide/navigation3.md) |
 | Animate | [Spring system](docs/guide/spring-system.md), [Effects](docs/guide/effects.md), [Content transitions and streaming text](docs/guide/content-transitions.md), [Overscroll](docs/guide/overscroll.md) |
 | Build your own | [Custom controls](docs/guide/custom-controls.md), [Lint checks](docs/guide/lint.md) |
-| Maintain | [API stability](docs/guide/api-stability.md), [Run the example app](docs/guide/running-examples.md), [Adding a component](docs/guide/adding-components.md), [Windows native build](docs/guide/windows-native.md), [Web version](docs/guide/web.md) |
+| Maintain | [API stability](docs/guide/api-stability.md), [Run the example app](docs/guide/running-examples.md), [Adding a component](docs/guide/adding-components.md), [Windows native build](docs/guide/windows-native.md), [iOS native build](docs/guide/ios-native.md), [Web version](docs/guide/web.md) |
 
 Give your coding assistant [llms.txt](llms.txt) for the project index. Say `draft mode` to agree on the focal point, navigation and omissions in a wireframe before implementation.
 
@@ -157,11 +158,13 @@ Use `LocalMochiReduceMotion` to override reduced motion within a subtree. Liquid
 </p>
 
 ```bash
-./gradlew :example:installDebug     # Android example
-./gradlew :example-desktop:run      # Windows example, the desktop target is in Alpha
+./gradlew :example:installDebug                               # Android example
+./gradlew :example-desktop:run                                # desktop example (Windows / macOS / Linux)
+./gradlew -Pmochi.web :example-web:wasmJsBrowserDistribution  # Kotlin/Wasm web
+./gradlew -Pmochi.apple :example-ios:compileKotlinIosArm64    # compile the iOS target
 ```
 
-See [Run the example app](docs/guide/running-examples.md) for requirements, packaging and hot reload. To change Mochi itself, start with [Contributing](CONTRIBUTING.md).
+See [Run the example app](docs/guide/running-examples.md) for requirements, packaging and hot reload, and [six-platform support](docs/guide/platforms.md) for host requirements and fallback boundaries. To change Mochi itself, start with [Contributing](CONTRIBUTING.md).
 
 ## Community
 

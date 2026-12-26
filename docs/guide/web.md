@@ -31,6 +31,8 @@ Use an `iframe` to embed it in another page:
 | Firefox | 120 |
 | Safari on iPhone and Mac | 18.2 |
 
+The browser also needs WebGL 2 enabled. A headless browser or an environment with hardware acceleration disabled can fail to create a WebGL context and stay on the loading screen; check in a regular desktop browser first.
+
 The first visit downloads about 10 MB. The browser caches it afterwards. On a phone it takes about 10 seconds to open.
 
 ### Smoother on phones

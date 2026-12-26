@@ -19,6 +19,35 @@ plugins {
 
 val shared = project(":example").layout.projectDirectory.dir("src/commonMain")
 val demoVersion = "0.1." + (System.getenv("GOO_VERSION_CODE") ?: property("EXAMPLE_VERSION_CODE"))
+val hostIsWindows = System.getProperty("os.name").startsWith("Windows")
+val hostIsMac = System.getProperty("os.name").startsWith("Mac")
+val hostSkikoRenderApi = when {
+    hostIsWindows -> "DIRECT3D"
+    hostIsMac -> "METAL"
+    else -> "OPENGL"
+}
+// 每个系统只注册本机可构建的安装包格式：Windows MSI、macOS DMG、Linux AppImage 与 DEB。
+val hostPackageFormats = when {
+    hostIsWindows -> listOf(TargetFormat.Msi)
+    hostIsMac -> listOf(TargetFormat.Dmg)
+    else -> listOf(TargetFormat.AppImage, TargetFormat.Deb)
+}
+
+// backdrop 2.0.1 是 Java 21 字节码。JDK 17 能编译桌面代码，却会打出运行即崩溃的旧运行时包。
+tasks.configureEach {
+    val desktopRuntimeTask = name == "run" ||
+        name.contains("hotRun") ||
+        name == "createRuntimeImage" ||
+        name == "createDistributable" ||
+        name.startsWith("package")
+    if (desktopRuntimeTask) {
+        doFirst {
+            check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
+                "桌面示例需要 JDK 21 或更高版本（backdrop 依赖使用 Java 21 字节码），当前是 ${JavaVersion.current()}。请设置 JAVA_HOME 后重跑。"
+            }
+        }
+    }
+}
 
 fun isExecutableInUse(file: File): Boolean {
     if (!file.exists()) return false
@@ -103,18 +132,19 @@ compose.desktop {
         jvmArgs += listOf(
             "-Xshare:auto",
             "-XX:SharedArchiveFile=\$APPDIR/mochi-app.jsa",
-            "-Dskiko.renderApi=DIRECT3D",
+            "-Dskiko.renderApi=$hostSkikoRenderApi",
             "-Dskiko.gpu.resourceCacheLimit=67108864",
             "-Dcompose.scrolling.smooth.enabled=false",
             "-Dmochi.version=$demoVersion",
         )
         nativeDistributions {
             outputBaseDir.set(selectedBinariesDir)
-            targetFormats(TargetFormat.AppImage)
+            targetFormats(*hostPackageFormats.toTypedArray())
             packageName = "Mochi"
             includeAllModules = false
             windows {
                 iconFile.set(project.file("mochi.ico"))
+                upgradeUuid = "94581749-13c7-41b1-8c96-53b6e29bfe8f"
             }
             packageVersion = demoVersion
             modules("java.desktop", "java.instrument", "java.logging", "jdk.unsupported", "jdk.localedata")
@@ -192,7 +222,7 @@ tasks.withType<AbstractComposeHotRun>().configureEach {
         "-Xms64m",
         "-Xmx512m",
         "-XX:+UseG1GC",
-        "-Dskiko.renderApi=DIRECT3D",
+        "-Dskiko.renderApi=$hostSkikoRenderApi",
         "-Dskiko.gpu.resourceCacheLimit=67108864",
         "-Dcompose.scrolling.smooth.enabled=false",
         "-Dmochi.version=$demoVersion",

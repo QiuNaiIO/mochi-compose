@@ -39,9 +39,16 @@ private val demoWindowAwtIcons by lazy {
     }
 }
 
+/** Skiko 的硬件后端按系统选择；Windows 的 Direct3D 不能直接用在 macOS 或 Linux 上。 */
+private fun defaultSkikoRenderApi(): String = when {
+    System.getProperty("os.name").startsWith("Windows") -> "DIRECT3D"
+    System.getProperty("os.name").startsWith("Mac") -> "METAL"
+    else -> "OPENGL"
+}
+
 private fun configureDesktopRuntimeDefaults() {
     if (System.getProperty("skiko.renderApi") == null) {
-        System.setProperty("skiko.renderApi", "DIRECT3D")
+        System.setProperty("skiko.renderApi", defaultSkikoRenderApi())
     }
     if (System.getProperty("skiko.gpu.resourceCacheLimit") == null) {
         System.setProperty("skiko.gpu.resourceCacheLimit", "67108864")

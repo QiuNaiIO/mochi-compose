@@ -48,7 +48,7 @@ mochi-nav-typed/      typed @Serializable routes for MochiNavHost (io.github.fei
 mochi-markdown/       optional Markdown rendering with the Mochi theme (io.github.feice11:mochi-markdown)
 mochi-icons/          full Lucide vector set (io.github.feice11:mochi-icons)
 mochi-lint/           Android Lint checks shipped inside the mochi-compose AAR (lintPublish)
-example/              Android catalog and shared demo sources
+example/              Android catalog and demo sources shared by all six platforms
   src/commonMain/kotlin/ui/feice/mochi/demo/  shared app shell and appearance settings
     catalog/          catalog registry, sections, grid, and search
     pages/            one demo page per component family
@@ -62,11 +62,13 @@ example/              Android catalog and shared demo sources
     demo/             MainActivity, WebView page and Android adapters
     starter/          MochiAppStarter, self-contained copyable app skeleton
 stress/               On-device stress test app, not published
-example-desktop/      Windows catalog, window and desktop adapters
+example-desktop/      Desktop (Windows / macOS / Linux) catalog, window and desktop adapters
 native-win/           Windows Kotlin/Native port: Skia bridge, Compose modules, window host (not published, Windows only)
 example-native/       native Windows entry point and self-checks; pages are shared
+native-apple/         Kotlin/Native iOS build of the shared library sources (not published, needs -Pmochi.apple)
+example-ios/          iOS entry point, platform code and Xcode project; pages are shared
 web/                  web port: Compose modules and Skiko patches (not published, enabled with -Pmochi.web)
-example-web/          web entry point; pages are shared
+example-web/          web entry point and browser adapters; pages are shared
 showcase/             intro animation page, open index.html in a browser; not part of the build
 docs/                 English documentation; docs/zh_CN/ holds 1:1 Chinese counterparts
 llms.txt              compact reference index for coding assistants
@@ -76,9 +78,9 @@ artifacts/            local debug captures and reference material (git-ignored, 
 
 ### Where new files go
 
-Keep shared Compose code in `commonMain`. Isolate platform calls behind `expect`/`actual` declarations or interfaces. Keep the same package in `androidMain` and `desktopMain`. When moving public Android functions, preserve their JVM signatures and file names.
+Keep shared Compose code in `commonMain`. Isolate platform calls behind `expect`/`actual` declarations or interfaces. Keep the same package in `androidMain` and `desktopMain`. Put iOS and web differences under `native-apple/.../iosMain` and `web/.../wasmJsMain`; never copy shared pages into a wrapper. When moving public Android functions, preserve their JVM signatures and file names.
 
-`ComponentActivity.mochiEnableEdgeToEdge()` and `ProvideMochiTextToolbar` are Android-only. On desktop the host manages system bars, refresh rate and window color mode. The desktop target has no WebView. See [browser behavior](docs/components/browser-sheet.md) for the available stubs.
+`ComponentActivity.mochiEnableEdgeToEdge()` and `ProvideMochiTextToolbar` are Android-only. On desktop the host manages system bars, refresh rate and window color mode. Desktop, iOS and web have no embedded WebView. See [browser behavior](docs/components/browser-sheet.md) for the available stubs, and [six-platform support](docs/guide/platforms.md) for the platform matrix, source syncing and verification commands.
 
 1. Put each public component in `basic/` or its domain package (`list/`, `navigation/`, `picker/`, `chart/`) as a focused file group: `MochiXxx.kt`, `MochiXxxDefaults.kt`, and any component-private `internal` helpers (for example `SheetGeometry.kt`) beside it.
 2. Place `internal` utilities shared by two or more components in a dedicated subpackage (`basic/menu/`, `basic/parts/`, `effect/glass/engine/`), never loose in `basic/`.

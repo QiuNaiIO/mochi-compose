@@ -114,6 +114,7 @@ apiValidation {
             "stress",
             "example-desktop",
             "example-native",
+            "example-ios",
             "mochi-keyboard",
             "mochi-ime",
             "mochi-scan",
@@ -121,7 +122,7 @@ apiValidation {
         ).filter { rootProject.findProject(":$it") != null }
     ignoredProjects +=
         rootProject.subprojects
-            .filter { it.path.startsWith(":native-win") }
+            .filter { it.path.startsWith(":native-win") || it.path.startsWith(":native-apple") }
             .map { it.name }
             // 插件只认项目名。与根目录下的库同名的（mochi-compose）不能写进来，否则主库的签名检查也被跳过
             .filter { rootProject.findProject(":$it") == null }

@@ -48,6 +48,7 @@
 - When Mochi owns the AndroidX app root, call `mochiEnableEdgeToEdge()` in `ComponentActivity.onCreate` before `super.onCreate`. The outermost `MochiTheme` manages system-bar icon contrast and wide-gamut windows on AndroidX.
 - For a Mochi app root on either host, mount `MochiTheme` + `ProvideMochiOverscroll` + `rememberMochiNavigator` / `MochiNavHost` once. Skip this setup for a local `MochiMaterialTheme`.
 - [Run the example app](docs/guide/running-examples.md) / [运行示例](docs/zh_CN/guide/running-examples.md): commands, packaging and hot reload for each platform.
+- [Six-platform support](docs/guide/platforms.md) / [六平台支持](docs/zh_CN/guide/platforms.md): Android, iOS, Windows, macOS, Linux and Kotlin/Wasm source sharing, renderers, host requirements and verification commands.
 - [Windows native build](docs/guide/windows-native.md) / [Windows 原生版](docs/zh_CN/guide/windows-native.md). Builds the catalog without a JVM. Its modules are unpublished, so apps should not depend on them.
 - [Wide screens and landscape](docs/guide/wide-screens.md) / [宽屏与横屏](docs/zh_CN/guide/wide-screens.md). Use `MochiDefaults.widthClass()` for the safe window and `widthClass(maxWidth)` for a nested container. [List and detail](docs/components/list-detail.md) uses both panes from `840dp` of usable width.
 - Host root tabs in `MochiTabScaffold` (per-tab state and scroll preservation, reselect-to-top via `MochiTabReselectHandler`,

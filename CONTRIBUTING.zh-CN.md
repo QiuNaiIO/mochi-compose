@@ -48,7 +48,7 @@ mochi-nav-typed/      MochiNavHost 的类型化路由模块
 mochi-markdown/       按主题显示 Markdown 的可选模块
 mochi-icons/          完整 Lucide 矢量图标模块
 mochi-lint/           随 mochi-compose AAR 发布的 Lint 检查
-example/              Android 示例与共享源码
+example/              Android 示例与六平台共享源码
   src/commonMain/kotlin/ui/feice/mochi/demo/  共享应用外壳与外观设置
     catalog/          目录注册、分段、网格与搜索
     pages/            各组件演示页
@@ -62,11 +62,13 @@ example/              Android 示例与共享源码
     demo/             Android 入口、WebView 页与平台实现
     starter/          独立可复制的应用骨架
 stress/               真机压测应用，不发布
-example-desktop/      Windows 示例入口、窗口与平台实现
+example-desktop/      桌面（Windows / macOS / Linux）示例入口、窗口与平台实现
 native-win/           Windows 原生移植：Skia 桥接、Compose 模块与窗口宿主（不发布，仅 Windows 可构建）
 example-native/       Windows 原生示例入口与自检，页面与其他端共用
+native-apple/         用 Kotlin/Native 编译公共源码的 iOS 版（不发布，加 -Pmochi.apple 才参与构建）
+example-ios/          iOS 示例入口、平台实现与 Xcode 工程，页面与其他端共用
 web/                  网页版移植：Compose 模块与 Skiko 补丁（不发布，用 -Pmochi.web 开启）
-example-web/          网页示例入口，页面与其他端共用
+example-web/          网页示例入口与浏览器实现，页面与其他端共用
 showcase/             介绍动画网页，用浏览器打开 index.html，不参与构建
 docs/                 英文文档，中文对应版本位于 docs/zh_CN/ 同名文件
 llms.txt              面向编程助手的精简接入索引
@@ -76,9 +78,9 @@ artifacts/            本地调试截图与对照资料（已忽略，不提交�
 
 ### 新文件放哪
 
-共享 Compose 代码放在 `commonMain`。平台调用通过 `expect`/`actual` 或接口隔离，在 `androidMain` 和 `desktopMain` 使用相同的包名。移动 Android 公开函数时保留 JVM 签名和文件名。
+共享 Compose 代码放在 `commonMain`。平台调用通过 `expect`/`actual` 或接口隔离，在 `androidMain` 和 `desktopMain` 使用相同的包名。iOS 与网页的差异实现分别放在 `native-apple/.../iosMain` 和 `web/.../wasmJsMain`，不要把共享页面复制进包装层。移动 Android 公开函数时保留 JVM 签名和文件名。
 
-`ComponentActivity.mochiEnableEdgeToEdge()` 和 `ProvideMochiTextToolbar` 仅在 Android 提供。desktop 的系统栏、刷新率和窗口色彩模式由宿主管理。desktop 不支持 WebView，保留的空实现见[浏览器说明](docs/zh_CN/components/browser-sheet.md)。
+`ComponentActivity.mochiEnableEdgeToEdge()` 和 `ProvideMochiTextToolbar` 仅在 Android 提供。desktop 的系统栏、刷新率和窗口色彩模式由宿主管理。desktop、iOS 与网页不支持内置 WebView，保留的空实现见[浏览器说明](docs/zh_CN/components/browser-sheet.md)。平台矩阵、源码同步和验证命令见[六平台支持](docs/zh_CN/guide/platforms.md)。
 
 1. 公开组件放入 `basic/` 或对应领域包（`list/`、`navigation/`、`picker/`、`chart/`），按组件组织文件：`MochiXxx.kt`、`MochiXxxDefaults.kt`，仅服务该组件的 `internal` 辅助文件（如 `SheetGeometry.kt`）放在同目录。
 2. 两个及以上组件共用的内部实现放入专用子包（`basic/menu/`、`basic/parts/`、`effect/glass/engine/`），不要散落在 `basic/` 根目录。

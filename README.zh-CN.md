@@ -2,7 +2,7 @@
   <img src="docs/assets/mochi-cover.svg" width="100%" alt="Mochi Compose">
 </p>
 
-<p align="center">面向 Jetpack Compose 的 Android 组件库</p>
+<p align="center">面向 Android、iOS、桌面与网页的 Compose 组件库</p>
 
 <p align="center">
   <a href="README.md">English</a> &nbsp; <a href="https://feice11.github.io/mochi-compose/">在线试用（Alpha）</a> &nbsp; <a href="https://mosky.cc/mochi/">文档站</a> &nbsp; <a href="#安装">安装</a> &nbsp; <a href="#组件">组件</a> &nbsp; <a href="#指南">指南</a> &nbsp; <a href="https://github.com/feice11/mochi-compose/releases/latest">示例 APK</a> &nbsp; <a href="https://t.me/mochicompose">Telegram</a>
@@ -29,9 +29,9 @@ private val MyLook = MochiLooks.Ios.customize {
 - **液态玻璃（可选）**：iOS 27 风格，会折射背后的内容，按钮和菜单靠近时会融在一起。
 - **不依赖 Google 的 `material3`**：组件都由 Mochi 自己绘制，Material 3 外观也是。[公开接口只加不改](docs/zh_CN/guide/api-stability.md)，升级不用跟着改代码。
 
-Mochi 以 Jetpack Compose（AndroidX）为主要目标。Compose Multiplatform 的 desktop 目标处于 Alpha 阶段，接口和行为可能在任何版本中变更。Maven Central 产物包含 desktop 变体。网页版同样处于 Alpha 阶段，只用来试用组件。
+Mochi 以 Jetpack Compose（AndroidX）为主要目标，并提供 Compose Multiplatform 的桌面、iOS 原生与 Kotlin/Wasm 网页入口。六个平台共享同一套 `commonMain` 组件和示例页面；桌面、iOS 与网页入口处于 Alpha 阶段，接口和行为可能在任何版本中变更。Maven Central 产物包含 Android 与 desktop 变体，iOS 与网页入口从源码构建。
 
-**先看看效果。** [在浏览器里试用](https://feice11.github.io/mochi-compose/)每个组件，不用安装。想看触感和真机流畅度，下载[示例 APK](https://github.com/feice11/mochi-compose/releases/latest) 装到手机上。Windows 版也在同一个页面下载。
+**先看看效果。** [在浏览器里试用](https://feice11.github.io/mochi-compose/)每个组件，不用安装。想看触感和真机流畅度，下载[示例 APK](https://github.com/feice11/mochi-compose/releases/latest) 装到手机上。桌面、iOS 与网页的构建方式见[六平台支持](docs/zh_CN/guide/platforms.md)。
 
 | 你想做什么 | 从这里开始 |
 |---|---|
@@ -121,13 +121,14 @@ fun PlaybackScreen() {
 
 | 分类 | 文档 |
 |---|---|
+| 平台 | [六平台支持](docs/zh_CN/guide/platforms.md)：源码复用、渲染后端与验证命令 |
 | 入门 | [快速开始](docs/zh_CN/guide/getting-started.md)、[应用接入规范](docs/zh_CN/guide/application-integration.md)、[在已有 Material 3 应用中接入](docs/zh_CN/guide/material3.md)、[Android 版本支持](docs/zh_CN/guide/compatibility.md) |
 | 设计 | [设计理念](docs/zh_CN/guide/philosophy.md)、[设计规范](docs/zh_CN/guide/design-principles.md)、[按内容排版](docs/zh_CN/guide/layout-patterns.md)、[宽屏与横屏](docs/zh_CN/guide/wide-screens.md)、[草稿模式](docs/zh_CN/guide/draft-mode.md) |
 | 外观 | [随心配](docs/zh_CN/guide/looks.md)、[主题与材质](docs/zh_CN/guide/theme.md)、[iOS 外观](docs/zh_CN/guide/ios-theme.md)、[Nothing 外观](docs/zh_CN/guide/nothing-theme.md) |
 | 导航 | [转场与预测性返回](docs/zh_CN/guide/navigation.md)、[类型化导航](docs/zh_CN/guide/typed-navigation.md)、[类型化页面、嵌套与 Navigation 3](docs/zh_CN/guide/navigation3.md) |
 | 动效 | [弹簧系统](docs/zh_CN/guide/spring-system.md)、[通用效果](docs/zh_CN/guide/effects.md)、[内容变换](docs/zh_CN/guide/content-transitions.md)、[越界回弹](docs/zh_CN/guide/overscroll.md) |
 | 自己写组件 | [手写组件](docs/zh_CN/guide/custom-controls.md)、[Lint 检查](docs/zh_CN/guide/lint.md) |
-| 维护与贡献 | [API 稳定性](docs/zh_CN/guide/api-stability.md)、[运行示例](docs/zh_CN/guide/running-examples.md)、[新增组件](docs/zh_CN/guide/adding-components.md)、[Windows 原生版](docs/zh_CN/guide/windows-native.md)、[网页版](docs/zh_CN/guide/web.md) |
+| 维护与贡献 | [API 稳定性](docs/zh_CN/guide/api-stability.md)、[运行示例](docs/zh_CN/guide/running-examples.md)、[新增组件](docs/zh_CN/guide/adding-components.md)、[Windows 原生版](docs/zh_CN/guide/windows-native.md)、[iOS 原生版](docs/zh_CN/guide/ios-native.md)、[网页版](docs/zh_CN/guide/web.md) |
 
 使用编程助手时，可提供项目索引 [llms.txt](llms.txt)。说「草稿模式」可先用线框稿确认页面重心、跳转与取舍，再开始实现。
 
@@ -157,11 +158,13 @@ fun PlaybackScreen() {
 </p>
 
 ```bash
-./gradlew :example:installDebug     # Android 示例
-./gradlew :example-desktop:run      # Windows 示例，desktop 目标处于 Alpha 阶段
+./gradlew :example:installDebug                                 # Android 示例
+./gradlew :example-desktop:run                                  # 桌面示例（Windows / macOS / Linux）
+./gradlew -Pmochi.web :example-web:wasmJsBrowserDistribution    # Kotlin/Wasm 网页
+./gradlew -Pmochi.apple :example-ios:compileKotlinIosArm64      # iOS 目标编译
 ```
 
-环境要求、打包和热重载见[运行示例](docs/zh_CN/guide/running-examples.md)。修改 Mochi 本身请先读[贡献指南](CONTRIBUTING.zh-CN.md)。
+环境要求、打包和热重载见[运行示例](docs/zh_CN/guide/running-examples.md)，各平台的主机要求与降级边界见[六平台支持](docs/zh_CN/guide/platforms.md)。修改 Mochi 本身请先读[贡献指南](CONTRIBUTING.zh-CN.md)。
 
 ## 社区
 

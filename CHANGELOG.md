@@ -45,6 +45,18 @@
 
 - Tinted surfaces (`tonalSurfaces`, also used by the Material look) now color section headers with the primary color in dark mode too. Dark pages and cards are unchanged.
   带色表面（`tonalSurfaces`，Material 外观也使用它）在深色模式下也会把分组标题改成主题色，页面和卡片的底色不变。
+- Added the native iOS entry: `native-apple/mochi-compose` compiles the shared libraries and Skia drawing code for `iosArm64` and `iosSimulatorArm64`, while `example-ios` reuses the example pages. See [iOS native build](docs/guide/ios-native.md).
+  新增 iOS 原生入口：`native-apple/mochi-compose` 把共享组件库和 Skia 绘制代码编译到 `iosArm64` 与 `iosSimulatorArm64`，`example-ios` 复用示例页面。见 [iOS 原生版](docs/zh_CN/guide/ios-native.md)。
+- The iOS build now also includes `mochi-m3` controls and `mochi-markdown`; builds on unsupported Kotlin/Native hosts skip the iOS modules with a warning instead of failing configuration.
+  iOS 版同步编入 `mochi-m3` 控件与 `mochi-markdown`；不受支持的 Kotlin/Native 主机加 `-Pmochi.apple` 时会跳过 iOS 模块并警告，不会卡住整个配置。
+- Desktop examples now select the Skiko backend per system (Direct3D on Windows, Metal on macOS, OpenGL on Linux), and `packageDistributionForCurrentOS` produces MSI on Windows, DMG on macOS, and AppImage plus DEB on Linux.
+  桌面示例按系统选择 Skiko 后端（Windows 用 Direct3D，macOS 用 Metal，Linux 用 OpenGL），`packageDistributionForCurrentOS` 在 Windows 生成 MSI、macOS 生成 DMG、Linux 生成 AppImage 和 DEB。
+- Desktop run and package tasks now fail immediately on a JDK below 21 instead of producing a runtime that crashes on the Java 21 `backdrop` dependency.
+  桌面运行和打包任务在低于 21 的 JDK 上会立即报错，不再生成因 Java 21 的 `backdrop` 依赖而启动即崩溃的运行时包。
+- Added the [six-platform guide](docs/guide/platforms.md) / [六平台支持](docs/zh_CN/guide/platforms.md) covering shared source sets, renderer differences, host requirements and verification commands.
+  新增[六平台支持](docs/zh_CN/guide/platforms.md)文档，说明源码复用、渲染差异、主机要求和验证命令。
+- Existing public API signatures are unchanged.
+  已有公开接口的签名无变化。
 - Added `M3WavyProgressBar`, `M3WavyProgressRing`, `M3LoadingIndicator` and `M3ContainedLoadingIndicator` to `mochi-m3`, next to the other Material 3 controls. They replace `MochiWavyProgressBar`, `MochiWavyProgressRing`, `MochiMorphIndicator` and `MochiContainedMorphIndicator`, which look the same, still work and are now deprecated. See [M3 controls](docs/components/m3-controls.md#m3wavyprogressbar).
   `mochi-m3` 新增 `M3WavyProgressBar`、`M3WavyProgressRing`、`M3LoadingIndicator` 和 `M3ContainedLoadingIndicator`，与其他 Material 3 控件放在一起。它们取代 `MochiWavyProgressBar`、`MochiWavyProgressRing`、`MochiMorphIndicator` 和 `MochiContainedMorphIndicator`。旧的样子相同，仍能使用，已标为弃用。见 [M3 控件](docs/zh_CN/components/m3-controls.md#m3wavyprogressbar)。
 - `loadWebResource` retries twice when a download is interrupted, so one dropped connection no longer stops a web app from starting.
