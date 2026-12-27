@@ -56,6 +56,19 @@ This fork is maintained by [QiuNaiIO](https://github.com/QiuNaiIO).
 
 The upstream live demo, docs site, releases and sponsorship pages still belong to the original author. New fork-specific changes are tracked in this repository and its [changelog](CHANGELOG.md).
 
+### Syncing upstream
+
+This repository has left GitHub's fork network, so its page has no "Sync fork" button. Fetch upstream changes manually:
+
+```bash
+git fetch https://github.com/feice11/mochi-compose.git main
+git rebase FETCH_HEAD
+# resolve conflicts and run the checks, then
+git push --force-with-lease origin main
+```
+
+To keep existing commit history, replace `git rebase FETCH_HEAD` with `git merge FETCH_HEAD` and push normally with `git push origin main`.
+
 ## Installation
 
 Add `mavenCentral()` to `repositories` in `settings.gradle.kts`. Then add Mochi to your app module’s `build.gradle.kts`:

@@ -56,6 +56,19 @@ Mochi 以 Jetpack Compose（AndroidX）为主要目标，并提供 Compose Multi
 
 上游的在线试用、文档站、Release 与赞助页仍属于原作者。本修改版新增的内容以本仓库和[更新日志](CHANGELOG.md)为准。
 
+### 同步上游
+
+本仓库已经脱离 GitHub 的 Fork 网络，是没有 “Sync fork” 按钮的独立仓库。需要同步原作者更新时手动拉取：
+
+```bash
+git fetch https://github.com/feice11/mochi-compose.git main
+git rebase FETCH_HEAD
+# 解决冲突并完成验证后
+git push --force-with-lease origin main
+```
+
+如果不想改写已有提交，可以把 `git rebase FETCH_HEAD` 换成 `git merge FETCH_HEAD`，再用普通 `git push origin main`。
+
 ## 安装
 
 在 `settings.gradle.kts` 的 `repositories` 里启用 `mavenCentral()`，然后在应用模块的 `build.gradle.kts` 里添加：
