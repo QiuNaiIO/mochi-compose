@@ -47,6 +47,8 @@ Mochi 以 Jetpack Compose（AndroidX）为主要目标，并提供 Compose Multi
 
 本仓库是上游 [feice11/mochi-compose](https://github.com/feice11/mochi-compose) 的社区跨平台整合版，不是原作者仓库的官方发布。上游的 Mochi UI、iOS UI、组件、示例和公开 API 保持原样，新增工作集中在平台整合：
 
+本修改版由 [QiuNaiIO](https://github.com/QiuNaiIO) 维护。
+
 - 合入上游 `ios` 分支的 Kotlin/Native 原生实现，包括 `native-apple/mochi-compose`、`example-ios` 与 iOS 构建流程，并持续同步上游新增的组件和示例页面。
 - 保留 Android 的 Jetpack Compose（AndroidX）宿主，同时用 Compose Multiplatform 把同一套 `commonMain` 组件接到桌面、iOS 与 Kotlin/Wasm 网页。
 - 桌面端按 Windows / macOS / Linux 分别选择 Direct3D / Metal / OpenGL，并生成 MSI / DMG / AppImage / DEB。

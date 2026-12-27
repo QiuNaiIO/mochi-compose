@@ -47,6 +47,8 @@ Mochi targets Jetpack Compose (AndroidX) first and also ships Compose Multiplatf
 
 This repository is a community six-platform fork of [feice11/mochi-compose](https://github.com/feice11/mochi-compose), not an official release from the original author. The upstream Mochi UI, iOS UI, components, examples and public APIs stay intact; the additions focus on platform integration:
 
+This fork is maintained by [QiuNaiIO](https://github.com/QiuNaiIO).
+
 - Integrates the upstream `ios` branch's Kotlin/Native implementation, including `native-apple/mochi-compose`, `example-ios` and the iOS build workflow, and keeps syncing new components and example pages from upstream.
 - Keeps the Android Jetpack Compose (AndroidX) host while Compose Multiplatform uses the same `commonMain` components on desktop, iOS and Kotlin/Wasm web.
 - Selects Direct3D, Metal or OpenGL per desktop OS and produces MSI, DMG, AppImage or DEB installers.
