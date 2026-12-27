@@ -32,7 +32,7 @@ val desktopOnlySources = listOf(
 )
 
 val libraryModules =
-    listOf("mochi-compose", "mochi-icons", "mochi-nothing", "mochi-ios", "mochi-nav-typed", "mochi-markdown")
+    listOf("mochi-compose", "mochi-icons", "mochi-nothing", "mochi-ios", "mochi-m3", "mochi-nav-typed", "mochi-markdown")
 
 fun Sync.mirror(sourceSet: String, target: String) {
     libraryModules.forEach { from(repository.dir("$it/src/$sourceSet/kotlin")) }
@@ -46,13 +46,6 @@ fun Sync.mirror(sourceSet: String, target: String) {
 }
 
 val syncLibraryCommon by tasks.registering(Sync::class) { mirror("commonMain", "common") }
-// 与网页版一致：Mochi 自己画的 Material 3 控件直接从源码编译，不引入完整 Material 3 主题桥接
-val syncMaterialSelection by tasks.registering(Sync::class) {
-    from(repository.dir("mochi-material3/src/commonMain/kotlin")) {
-        include("ui/feice/mochi/material3/M3*.kt", "ui/feice/mochi/material3/parts/M3Motion.kt")
-    }
-    into(layout.buildDirectory.dir("library/material3"))
-}
 val syncLibrarySkia by tasks.registering(Sync::class) {
     mirror("desktopMain", "skia")
     exclude(desktopOnlySources)
@@ -76,7 +69,6 @@ kotlin {
         target.compilations.named("main") {
             compileTaskProvider.configure {
                 dependsOn(syncLibraryCommon, syncLibrarySkia, syncThirdParty, ":mochi-compose:desktopCapsule")
-                dependsOn(syncMaterialSelection)
             }
         }
     }
@@ -90,7 +82,6 @@ kotlin {
         }
         commonMain {
             kotlin.srcDir(syncLibraryCommon)
-            kotlin.srcDir(layout.buildDirectory.dir("library/material3"))
             kotlin.srcDir(layout.buildDirectory.dir("thirdParty/commonMain"))
             kotlin.srcDir(repository.dir("mochi-compose/build/generated/desktopCapsule"))
             kotlin.srcDir(repository.dir("native-win/mochi-compose/src/commonMain/kotlin"))

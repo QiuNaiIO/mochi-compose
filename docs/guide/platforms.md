@@ -37,7 +37,7 @@ Use `-Dskiko.renderApi=SOFTWARE` to force software rendering when diagnosing gra
 
 The iOS and web wrappers use Gradle `Sync` tasks to compile the libraries' `commonMain` and the Skia-based drawing files from `desktopMain` into their own Target, then add the matching `iosMain` / `wasmJsMain` implementations. Native desktop and Android compile the original modules' Targets directly. Edit the original modules, never the generated copies under `build/generated` or `build/library`.
 
-`mochi-compose`, `mochi-icons`, `mochi-nothing`, `mochi-ios`, `mochi-nav-typed` and `mochi-markdown` are compiled into the iOS wrapper. For `mochi-material3`, only the `M3*` controls and their motion support source files are compiled into iOS, including switches, checkboxes, sliders and range sliders, so the full Material 3 theme bridge is not pulled in. `mochi-navigation3` stays on Android and desktop. See their own guides for the full Material 3 bridge and Navigation 3 support.
+`mochi-compose`, `mochi-icons`, `mochi-nothing`, `mochi-ios`, `mochi-m3`, `mochi-nav-typed` and `mochi-markdown` are compiled into the iOS wrapper. The switches, checkboxes, sliders, text fields and wavy progress in `mochi-m3` are drawn by Mochi itself and do not need Google's `material3` library. `mochi-material3` is only for apps already using `MaterialTheme`, and `mochi-navigation3` stays on Android and desktop; see their own guides for the full bridge and Navigation 3 support.
 
 ## Graphics and platform differences
 
@@ -57,7 +57,7 @@ Run the shared tests first, then build the entries this host supports:
 ```bash
 # Shared components and desktop JVM tests
 ./gradlew :mochi-compose:desktopTest :mochi-icons:desktopTest :mochi-ios:desktopTest \
-  :mochi-material3:desktopTest :mochi-nav-typed:desktopTest :mochi-markdown:desktopTest
+  :mochi-m3:desktopTest :mochi-material3:desktopTest :mochi-nav-typed:desktopTest :mochi-markdown:desktopTest
 
 # Android
 ./gradlew :example:assembleDebug

@@ -69,5 +69,5 @@ fun MainViewController(): UIViewController = MochiViewController {
 - 没有内置浏览器，`MochiBrowserSheet` 和 `MochiWebPreviewCard` 不显示内容，链接在 Safari 中打开。
 - 文字选择菜单使用系统样式。
 - 读不到屏幕圆角的大小，侧推页使用固定圆角。
-- 不包含 `mochi-navigation3`。`mochi-material3` 的 M3 开关、勾选框与滑块参与编译，示例里的 M3 控件页可用；完整的 Material 3 主题桥接不在 iOS 版中。
+- 不包含 `mochi-navigation3` 与 `mochi-material3` 主题桥接；`mochi-m3` 的 M3 控件（开关、勾选框、滑块、输入框与波浪进度）参与编译，示例里的 M3 控件页可用。
 - `mochi-markdown` 已编入 iOS 版，Markdown 示例页可用。

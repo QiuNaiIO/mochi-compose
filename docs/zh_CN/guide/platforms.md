@@ -37,7 +37,7 @@ Windows、macOS 与 Linux 共用同一个 JVM `desktop` 目标，不需要各自
 
 iOS 与网页包装层通过 Gradle `Sync` 任务，把库模块的 `commonMain` 和 `desktopMain` 中依赖 Skia 的绘制代码编进自己的 Target，再补上各自的 `iosMain` / `wasmJsMain` 实现。原生桌面与 Android 则直接编译原模块的多个 Target。因此修改组件时只改原模块，不要改 `build/generated`、`build/library` 下的同步副本。
 
-`mochi-compose`、`mochi-icons`、`mochi-nothing`、`mochi-ios`、`mochi-nav-typed` 与 `mochi-markdown` 进入 iOS 包装层；在 `mochi-material3` 中只从源码编入 `M3*` 控件及它们依赖的动效文件，包括开关、勾选框、滑块与范围滑块，避免把整套 Material 3 主题桥接带进 iOS。`mochi-navigation3` 仍留在 Android 与桌面端。`mochi-material3` 的完整主题桥接和 `mochi-navigation3` 见各自文档。
+`mochi-compose`、`mochi-icons`、`mochi-nothing`、`mochi-ios`、`mochi-m3`、`mochi-nav-typed` 与 `mochi-markdown` 进入 iOS 包装层。`mochi-m3` 的开关、勾选框、滑块、输入框与波浪进度都由 Mochi 自己绘制，不需要 Google 的 `material3` 库。`mochi-material3` 只用于已经使用 `MaterialTheme` 的应用，`mochi-navigation3` 仍留在 Android 与桌面端；它们的完整桥接与 Navigation 3 支持见各自文档。
 
 ## 图形与平台差异
 
@@ -57,7 +57,7 @@ iOS 与网页包装层通过 Gradle `Sync` 任务，把库模块的 `commonMain`
 ```bash
 # 共享组件与桌面 JVM 测试
 ./gradlew :mochi-compose:desktopTest :mochi-icons:desktopTest :mochi-ios:desktopTest \
-  :mochi-material3:desktopTest :mochi-nav-typed:desktopTest :mochi-markdown:desktopTest
+  :mochi-m3:desktopTest :mochi-material3:desktopTest :mochi-nav-typed:desktopTest :mochi-markdown:desktopTest
 
 # Android
 ./gradlew :example:assembleDebug

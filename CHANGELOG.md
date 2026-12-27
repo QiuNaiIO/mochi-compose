@@ -48,7 +48,7 @@
 - Added the native iOS entry: `native-apple/mochi-compose` compiles the shared libraries and Skia drawing code for `iosArm64` and `iosSimulatorArm64`, while `example-ios` reuses the example pages. See [iOS native build](docs/guide/ios-native.md).
   新增 iOS 原生入口：`native-apple/mochi-compose` 把共享组件库和 Skia 绘制代码编译到 `iosArm64` 与 `iosSimulatorArm64`，`example-ios` 复用示例页面。见 [iOS 原生版](docs/zh_CN/guide/ios-native.md)。
 - The iOS build now also includes `mochi-m3` controls and `mochi-markdown`; builds on unsupported Kotlin/Native hosts skip the iOS modules with a warning instead of failing configuration.
-  iOS 版同步编入 `mochi-m3` 控件与 `mochi-markdown`；不受支持的 Kotlin/Native 主机加 `-Pmochi.apple` 时会跳过 iOS 模块并警告，不会卡住整个配置。
+  iOS 版同步编入 `mochi-m3` 控件（开关、勾选框、滑块、输入框与波浪进度）与 `mochi-markdown`；不受支持的 Kotlin/Native 主机加 `-Pmochi.apple` 时会跳过 iOS 模块并警告，不会卡住整个配置。
 - Desktop examples now select the Skiko backend per system (Direct3D on Windows, Metal on macOS, OpenGL on Linux), and `packageDistributionForCurrentOS` produces MSI on Windows, DMG on macOS, and AppImage plus DEB on Linux.
   桌面示例按系统选择 Skiko 后端（Windows 用 Direct3D，macOS 用 Metal，Linux 用 OpenGL），`packageDistributionForCurrentOS` 在 Windows 生成 MSI、macOS 生成 DMG、Linux 生成 AppImage 和 DEB。
 - Desktop run and package tasks now fail immediately on a JDK below 21 instead of producing a runtime that crashes on the Java 21 `backdrop` dependency.
