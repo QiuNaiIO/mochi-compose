@@ -69,5 +69,5 @@ Edit shared pages and components in their original modules. Files under `build/`
 - There is no built-in browser. `MochiBrowserSheet` and `MochiWebPreviewCard` show nothing, and links open in Safari.
 - The text selection menu uses the system style.
 - The screen corner radius is not available, so pushed pages use a fixed corner.
-- `mochi-navigation3` and the `mochi-material3` theme bridge are not included. The M3 controls from `mochi-m3` (switches, checkboxes, sliders, text fields and wavy progress) are compiled, and the M3 controls page works.
+- The `mochi-material3` theme bridge is not included. The M3 controls from `mochi-m3` (switches, checkboxes, sliders, text fields and wavy progress), `mochi-markdown` and `mochi-navigation3` are compiled, and the M3 controls page works.
 - `mochi-markdown` is compiled into the iOS build, and the Markdown example page works.

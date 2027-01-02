@@ -37,7 +37,7 @@ Windows、macOS 与 Linux 共用同一个 JVM `desktop` 目标，不需要各自
 
 iOS 与网页包装层通过 Gradle `Sync` 任务，把库模块的 `commonMain` 和 `desktopMain` 中依赖 Skia 的绘制代码编进自己的 Target，再补上各自的 `iosMain` / `wasmJsMain` 实现。原生桌面与 Android 则直接编译原模块的多个 Target。因此修改组件时只改原模块，不要改 `build/generated`、`build/library` 下的同步副本。
 
-`mochi-compose`、`mochi-icons`、`mochi-nothing`、`mochi-ios`、`mochi-m3`、`mochi-nav-typed` 与 `mochi-markdown` 进入 iOS 包装层。`mochi-m3` 的开关、勾选框、滑块、输入框与波浪进度都由 Mochi 自己绘制，不需要 Google 的 `material3` 库。`mochi-material3` 只用于已经使用 `MaterialTheme` 的应用，`mochi-navigation3` 仍留在 Android 与桌面端；它们的完整桥接与 Navigation 3 支持见各自文档。
+`mochi-compose`、`mochi-icons`、`mochi-nothing`、`mochi-ios`、`mochi-m3`、`mochi-nav-typed`、`mochi-markdown` 与 `mochi-navigation3` 进入 iOS 包装层。`mochi-m3` 的开关、勾选框、滑块、输入框与波浪进度都由 Mochi 自己绘制，不需要 Google 的 `material3` 库。`mochi-material3` 只用于已经使用 `MaterialTheme` 的应用，不进入 iOS 包装层；完整桥接见其模块文档。
 
 ## 图形与平台差异
 
